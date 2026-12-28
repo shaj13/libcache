@@ -53,22 +53,24 @@ import (
 **Note:** All examples use the LRU cache replacement policy for simplicity, any other cache replacement policy can be applied to them.
 #### Basic 
 ```go
-package main 
-import (
-    "fmt" 
+package main
 
-    "github.com/shaj13/libcache"
-    _ "github.com/shaj13/libcache/lru"
+import (
+	"fmt"
+
+	"github.com/shaj13/libcache"
+	_ "github.com/shaj13/libcache/lru"
 )
 
 func main() {
-    size := 10
-    cache := libcache.LRU.NewUnsafe(size)
-    for i:= 0 ; i < 10 ; i++ {
-        cache.Store(i, i)
-    }
-    fmt.Println(cache.Load(0)) // nil, false  
-    fmt.Println(cache.Load(1)) // 1, true
+	size := 10
+	cache := libcache.LRU.NewUnsafe(size)
+	// Store one more entry than the capacity to evict the oldest key.
+	for i := 0; i <= size; i++ {
+		cache.Store(i, i)
+	}
+	fmt.Println(cache.Load(0)) // <nil> false
+	fmt.Println(cache.Load(1)) // 1 true
 }
 ```
 
